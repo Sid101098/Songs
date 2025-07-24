@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>YouTube MP3 Downloader</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 text-white p-8">
+    <div class="max-w-xl mx-auto bg-gray-800 p-6 rounded shadow">
+        <h1 class="text-2xl font-bold mb-4">YouTube MP3 Downloader</h1>
+        <form method="POST">
+            <textarea name="songs" rows="8" placeholder="Enter song names, one per line..." class="w-full p-3 rounded bg-gray-700 text-white mb-4"></textarea>
+            <button type="submit" class="bg-green-500 hover:bg-green-600 px-4 py-2 rounded">Download</button>
+        </form>
+
+        {% if files %}
+        <div class="mt-6">
+            <h2 class="text-lg font-semibold mb-2">Downloads:</h2>
+            <ul class="list-disc ml-5 space-y-1">
+                {% for file in files %}
+                    {% if file.startswith("Error") %}
+                        <li class="text-red-400">{{ file }}</li>
+                    {% else %}
+                        <li><a href="{{ url_for('download_file', filename=file) }}" class="text-blue-400 underline">{{ file }}</a></li>
+                    {% endif %}
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>

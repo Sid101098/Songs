@@ -2,31 +2,71 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>YouTube MP3 Downloader</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #3498db;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            display: none;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
 </head>
-<body class="bg-gray-900 text-white p-8">
-    <div class="max-w-xl mx-auto bg-gray-800 p-6 rounded shadow">
+<body class="bg-gray-900 text-white p-4">
+    <div class="max-w-xl mx-auto bg-gray-800 p-4 rounded shadow">
         <h1 class="text-2xl font-bold mb-4">YouTube MP3 Downloader</h1>
-        <form method="POST">
-            <textarea name="songs" rows="8" placeholder="Enter song names, one per line..." class="w-full p-3 rounded bg-gray-700 text-white mb-4"></textarea>
-            <button type="submit" class="bg-green-500 hover:bg-green-600 px-4 py-2 rounded">Download</button>
-        </form>
-
-        {% if files %}
-        <div class="mt-6">
-            <h2 class="text-lg font-semibold mb-2">Downloads:</h2>
-            <ul class="list-disc ml-5 space-y-1">
-                {% for file in files %}
-                    {% if file.startswith("Error") %}
-                        <li class="text-red-400">{{ file }}</li>
-                    {% else %}
-                        <li><a href="{{ url_for('download_file', filename=file) }}" class="text-blue-400 underline">{{ file }}</a></li>
-                    {% endif %}
-                {% endfor %}
-            </ul>
+        
+        <div class="mb-4 p-3 bg-yellow-800 text-yellow-100 rounded">
+            <p>Note: This is a client-side version with limited functionality. For full features, deploy the server version.</p>
         </div>
-        {% endif %}
+        
+        <div class="mb-4">
+            <input type="text" id="youtubeUrl" placeholder="Enter YouTube URL" class="w-full p-2 rounded bg-gray-700 text-white">
+            <button onclick="handleDownload()" class="mt-2 bg-green-500 hover:bg-green-600 px-4 py-2 rounded">
+                Download
+            </button>
+            <div class="loader mt-2 mx-auto" id="loader"></div>
+        </div>
+        
+        <div id="result" class="hidden p-3 rounded bg-gray-700"></div>
     </div>
+
+    <script>
+        function handleDownload() {
+            const url = document.getElementById('youtubeUrl').value;
+            const resultDiv = document.getElementById('result');
+            const loader = document.getElementById('loader');
+            
+            if (!url) {
+                showResult('Please enter a YouTube URL', 'text-red-400');
+                return;
+            }
+
+            loader.style.display = 'block';
+            resultDiv.classList.add('hidden');
+
+            // This is a placeholder - in reality you'd need an API/service
+            setTimeout(() => {
+                loader.style.display = 'none';
+                showResult(`Server-side processing required for: ${url}<br>Deploy the Flask version for full functionality.`, 'text-blue-400');
+            }, 1500);
+        }
+
+        function showResult(message, colorClass) {
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerHTML = message;
+            resultDiv.className = `p-3 rounded bg-gray-700 ${colorClass}`;
+            resultDiv.classList.remove('hidden');
+        }
+    </script>
 </body>
 </html>
